@@ -1,0 +1,15 @@
+ktor:
+  deployment:
+    port: 8080
+  application:
+    modules:
+      - com.andresuryana.akashapos.HttpKt.configureHttp
+      - com.andresuryana.akashapos.MonitoringKt.configureMonitoring
+      - com.andresuryana.akashapos.SerializationKt.configureSerialization
+      - com.andresuryana.akashapos.SecurityKt.configureSecurity
+      - com.andresuryana.akashapos.PostgresKt.configurePostgres
+      - com.andresuryana.akashapos.ExposedKt.configureExposed
+      - com.andresuryana.akashapos.RequestValidationKt.configureRequestValidation
+      - com.andresuryana.akashapos.StatusPagesKt.configureStatusPages
+      - com.andresuryana.akashapos.KoinKt.configureKoin
+      - com.andresuryana.akashapos.RoutingKt.configureRouting
