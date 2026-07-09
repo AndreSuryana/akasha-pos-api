@@ -19,5 +19,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "api"
+rootProject.name = "Akasha POS API"
 
