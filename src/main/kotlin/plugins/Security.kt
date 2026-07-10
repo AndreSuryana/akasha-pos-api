@@ -1,45 +1,30 @@
 package com.andresuryana.akashapos.plugins
 
+import com.andresuryana.akashapos.modules.auth.infrastructure.security.JwtConfig
+import com.andresuryana.akashapos.modules.auth.infrastructure.security.JwtService
 import io.ktor.server.application.*
-import com.auth0.jwt.JWT
-import com.auth0.jwt.algorithms.Algorithm
 import io.ktor.server.auth.*
 import io.ktor.server.auth.jwt.*
+import io.ktor.server.config.*
 
 fun Application.configureSecurity() {
 
     val config = environment.config
+        .config("jwt")
+        .getAs<JwtConfig>()
 
-    val issuer = config.property("jwt.issuer").getString()
-    val audience = config.property("jwt.audience").getString()
-    val realm = config.property("jwt.realm").getString()
-    val secret = config.property("jwt.secret").getString()
+    val jwtService = JwtService(config)
 
     authentication {
 
         jwt("auth-jwt") {
 
-            this.realm = realm
+            realm = jwtService.realm
 
-            verifier(
-                JWT
-                    .require(Algorithm.HMAC256(secret))
-                    .withIssuer(issuer)
-                    .withAudience(audience)
-                    .build()
-            )
+            verifier(jwtService.verifier)
 
             validate { credential ->
-                val subject = credential.payload.subject
-
-                if (
-                    credential.payload.audience.contains(audience) &&
-                    !subject.isNullOrBlank()
-                ) {
-                    JWTPrincipal(credential.payload)
-                } else {
-                    null
-                }
+                jwtService.validate(credential)
             }
         }
     }

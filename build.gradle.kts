@@ -40,6 +40,8 @@ dependencies {
     implementation(libs.logback.classic)
     implementation(libs.postgresql)
 
+    implementation("de.mkammerer:argon2-jvm:2.12")
+
     testImplementation(kotlin("test"))
     testImplementation(ktorLibs.server.testHost)
 }

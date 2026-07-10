@@ -17,3 +17,4 @@ jwt:
   audience: ${?JWT_AUDIENCE}
   realm: ${?JWT_REALM}
   secret: ${?JWT_SECRET}
+  expiresIn: ${?JWT_EXPIRES_IN}
